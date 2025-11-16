@@ -48,9 +48,55 @@ input:focus, select:focus { outline: 2px solid #cde2ff; border-color: #cde2ff; }
 .toolbar input, .toolbar select { min-width: 140px; }
 
 .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 12px; }
-.column { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; min-height: 60vh; }
-.column h3 { margin: 6px 8px 10px; }
-.dropzone { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 8px; border-radius: 12px; border: 2px dashed transparent; }
+.column {
+  --lane-color: var(--primary);
+  --lane-tint: rgba(37, 99, 235, 0.08);
+  --lane-tint-border: rgba(37, 99, 235, 0.25);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  min-height: 60vh;
+  border-top: 6px solid var(--lane-color);
+}
+.column h3 { margin: 6px 8px 10px; color: var(--lane-color); }
+.dropzone {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 12px;
+  border: 2px dashed var(--lane-tint-border);
+  background: var(--lane-tint);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.column[data-status="backlog"] {
+  --lane-color: #dc2626;
+  --lane-tint: rgba(220, 38, 38, 0.08);
+  --lane-tint-border: rgba(220, 38, 38, 0.25);
+}
+
+.column[data-status="inprogress"] {
+  --lane-color: #2563eb;
+  --lane-tint: rgba(37, 99, 235, 0.08);
+  --lane-tint-border: rgba(37, 99, 235, 0.25);
+}
+
+.column[data-status="review"] {
+  --lane-color: #9333ea;
+  --lane-tint: rgba(147, 51, 234, 0.08);
+  --lane-tint-border: rgba(147, 51, 234, 0.25);
+}
+
+.column[data-status="done"] {
+  --lane-color: #059669;
+  --lane-tint: rgba(5, 150, 105, 0.08);
+  --lane-tint-border: rgba(5, 150, 105, 0.25);
+}
 
 .dropzone.drag-over { border-color: #cde2ff; background: #f8fbff; }
 
@@ -89,3 +135,23 @@ button.tiny:hover { background: #eef2ff; }
 :root[data-theme="dark"] .topbar { background: rgba(15, 23, 42, 0.6); border-bottom-color: var(--border); }
 :root[data-theme="dark"] input, :root[data-theme="dark"] select { background: #0b1220; color: var(--text); border-color: var(--border); }
 :root[data-theme="dark"] .task { background: #0b1220; }
+
+:root[data-theme="dark"] .column[data-status="backlog"] {
+  --lane-tint: rgba(220, 38, 38, 0.18);
+  --lane-tint-border: rgba(220, 38, 38, 0.5);
+}
+
+:root[data-theme="dark"] .column[data-status="inprogress"] {
+  --lane-tint: rgba(59, 130, 246, 0.18);
+  --lane-tint-border: rgba(59, 130, 246, 0.45);
+}
+
+:root[data-theme="dark"] .column[data-status="review"] {
+  --lane-tint: rgba(196, 181, 253, 0.18);
+  --lane-tint-border: rgba(167, 139, 250, 0.45);
+}
+
+:root[data-theme="dark"] .column[data-status="done"] {
+  --lane-tint: rgba(52, 211, 153, 0.18);
+  --lane-tint-border: rgba(16, 185, 129, 0.45);
+}
