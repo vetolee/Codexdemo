@@ -5,6 +5,7 @@ const currentUser = Auth.currentUser();
 document.getElementById("currentUser").textContent = currentUser?.email || "";
 document.getElementById("logoutBtn").onclick = () => { Auth.logout(); location.href = "index.html"; };
 
+const ASSIGNEE_UNASSIGNED = "__unassigned";
 const state = { tasks: [], filter: { assignee: "", priority: "" } };
 
 // Load tasks; if missing/invalid, seed and persist samples so they show up immediately
@@ -42,11 +43,19 @@ const els = {
   clearFilters: document.getElementById("clearFilters")
 };
 
+function matchesAssignee(task) {
+  if (!state.filter.assignee) return true;
+  if (state.filter.assignee === ASSIGNEE_UNASSIGNED) {
+    return !task.assignee;
+  }
+  return task.assignee === state.filter.assignee;
+}
+
 function render() {
   Object.values(els.zones).forEach(z => z.innerHTML = "");
 
   const filtered = state.tasks.filter(t => {
-    if (state.filter.assignee && t.assignee !== state.filter.assignee) return false;
+    if (!matchesAssignee(t)) return false;
     if (state.filter.priority && t.priority !== state.filter.priority) return false;
     return true;
   });
@@ -116,7 +125,10 @@ els.newForm.addEventListener("submit", (e) => {
   render();
 });
 
-els.inputs.fAssignee.addEventListener("change", () => { state.filter.assignee = els.inputs.fAssignee.value; render(); });
+els.inputs.fAssignee.addEventListener("change", () => {
+  state.filter.assignee = els.inputs.fAssignee.value;
+  render();
+});
 els.inputs.fPriority.addEventListener("change", () => { state.filter.priority = els.inputs.fPriority.value; render(); });
 els.clearFilters.addEventListener("click", () => {
   state.filter = { assignee: "", priority: "" };
@@ -124,5 +136,20 @@ els.clearFilters.addEventListener("click", () => {
   els.inputs.fPriority.value = "";
   render();
 });
+
+const params = new URLSearchParams(window.location.search);
+const assigneeParam = params.get("assignee");
+const validAssignees = new Set(Array.from(els.inputs.fAssignee.options).map(o => o.value).filter(Boolean));
+if (assigneeParam && validAssignees.has(assigneeParam)) {
+  state.filter.assignee = assigneeParam;
+  els.inputs.fAssignee.value = assigneeParam;
+}
+
+const priorityParam = params.get("priority");
+const validPriorities = new Set(Array.from(els.inputs.fPriority.options).map(o => o.value).filter(Boolean));
+if (priorityParam && validPriorities.has(priorityParam)) {
+  state.filter.priority = priorityParam;
+  els.inputs.fPriority.value = priorityParam;
+}
 
 render();

@@ -31,6 +31,19 @@ html, body { margin: 0; padding: 0; font-family: ui-sans-serif, system-ui, -appl
 .topbar nav a.active, .topbar nav a:hover { background: var(--chip); color: var(--text); }
 
 .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.04); margin: 18px 0; }
+.card.hero { margin-top: 32px; }
+.card.hero h1 { margin: 0 0 8px; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 16px; }
+.metric { border: 1px solid var(--border); border-radius: 14px; padding: 12px; background: var(--bg); }
+.metric .label { margin: 0; text-transform: uppercase; font-size: 0.75rem; color: var(--muted); letter-spacing: 0.05em; }
+.metric .value { margin: 6px 0 0; font-size: 1.8rem; font-weight: 700; }
+.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
+.summary-card { display: flex; flex-direction: column; gap: 12px; }
+.summary-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.status-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.status-grid > div { border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; background: var(--bg); }
+.status-grid .label { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.status-grid .value { margin: 6px 0 0; font-size: 1.4rem; font-weight: 700; }
 
 label { display: block; margin-bottom: 12px; font-weight: 600; }
 input, select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: white; }
